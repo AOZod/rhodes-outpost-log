@@ -1,0 +1,69 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2D7] Godot version: 4.7.2-stable (official)
+[P2D7][PASS] A1 wave_01 参数正确（60s / 2.0 间隔 / max_alive 8）
+[P2D7][PASS] A2 wave_02 参数正确（60s / 1.8 间隔 / max_alive 12）
+[P2D7][PASS] A3 wave_03 参数正确（60s / 1.6 间隔 / max_alive 16）
+[P2D7][PASS] A4 wave_04 参数正确（60s / 1.4 间隔 / max_alive 20）
+[P2D7][PASS] A5 wave_05 参数正确（60s / 1.2 间隔 / max_alive 24）
+[P2D7][PASS] A6 精英配置正确（第 3/4/5 波各 1 只重甲源石虫）
+[P2D7][PASS] A7 前线支援单位资源加载且有效
+[P2D7][PASS] A8 远程支援单位资源加载且有效
+[P2D7][PASS] A9 前线 DP 费用 6
+[P2D7][PASS] A10 远程 DP 费用 8
+[P2D7][PASS] A11 前线部署上限 1
+[P2D7][PASS] A12 远程部署上限 1
+[P2D7][PASS] A13 前线攻击参数正确（攻 8 / 隔 1.5 / 程 100 / 冷却 15s / 阻挡）
+[P2D7][PASS] A14 远程攻击参数正确（攻 12 / 隔 2.0 / 程 180 / 冷却 20s / 不阻挡）
+[P2D7][PASS] A15 前线生命 120
+[P2D7][PASS] A16 远程生命 55
+[P2D7][PASS] B1 技能 30 秒首次结算
+[P2D7][PASS] B2 技能奖励 6 DP（余额 6）
+[P2D7][PASS] B3 60 秒得到两次奖励（累计 2 次）
+[P2D7][PASS] B4 332 秒理论奖励 11 次精确达成
+[P2D7][PASS] B4b 理论总收入 66 DP
+[P2D7][PASS] B5 暂停期间不生成 DP（无触发、余额不变）
+[P2D7][PASS] B6 行动激活期间（含波间）继续生成 DP
+[P2D7][PASS] B7 消费 6 DP 后余额 66 正确
+[P2D7][PASS] B8 DP 不足不能扣费（余额 66 不变）
+[P2D7][PASS] C1 两种单位同时部署（前线 120HP + 远程 55HP）
+[P2D7][PASS] C4 两单位均可被攻击（层 16/32 + 敌 ContactArea mask 50）
+[P2D7][PASS] C2 前线单位阻挡敌人（间距 21.5）
+[P2D7][PASS] C10 敌人目标切换稳定（索敌最近=前线且不抖动）
+[P2D7][PASS] C5 前线保护后方远程（敌距前线 21 < 距远程 94）
+[P2D7][PASS] C3 远程单位不阻挡敌人（敌贴至 11.4——mask 21 不含 32）
+[P2D7][PASS] C6a 前线单位攻击 1 次
+[P2D7][PASS] C6b 远程单位攻击 1 次
+[P2D7][PASS] C7a 前线被击败进入 15s 冷却（14.67）
+[P2D7][PASS] C7b 前线死亡不影响远程（存活、无冷却）
+[P2D7][PASS] B10 单位死亡不返还 DP（余额 36 不变）
+[P2D7][PASS] B9 撤回不返还 DP（余额 36 不变）
+[P2D7][PASS] C8 远程撤回进入 20s 冷却（19.00）
+[P2D7][PASS] C9a 前线冷却不受远程撤回影响（仍在 13.67）
+[P2D7][PASS] C9b 双冷却独立并行推进（13.17/18.50）
+[P2D7][PASS] D1 第 1 波正确启动
+[P2D7][PASS] D7 行动暂停冻结波计时（0.98 → 0.98）
+[P2D7][PASS] D6 波间继续战斗（技能 SP 2.02 → 3.02 持续充能）
+[P2D7][PASS] D2 四次波间正确切换
+[P2D7][PASS] D3 第 3/4/5 波精英正确出现（[3, 4, 5]）
+[P2D7][PASS] D4 五波生成参数正确传递（5 波 × 2.0s）
+[P2D7][PASS] D5 max_alive 不被突破（峰值 12 ≤ 12）
+[P2D7][PASS] D8 第五波完成触发正确（COMPLETED）
+[P2D7][PASS] D9 玩家死亡触发失败而非完成（STOPPED、无 run_completed）
+[P2D7][PASS] D10 重新开始（重建远征）恢复第 1 波
+[P2D7][PASS] E11 DP 不足反馈明确（部署：DP 不足）
+[P2D7][PASS] E1a 前线按钮进入前线选位
+[P2D7][PASS] E1b 选位期间切换到远程选位（target=ranged）
+[P2D7][PASS] E5 切换选位不扣 DP（余额 40 不变）
+[P2D7][PASS] E2 重复点击当前选位类型取消选位
+[P2D7][PASS] E3 右键取消正常
+[P2D7][PASS] E4 Escape 取消正常
+[P2D7][PASS] E6 无效位置不扣 DP（余额 40 不变）
+[P2D7][PASS] E7 双单位 HP 独立显示（120/120 / 55/55）
+[P2D7][PASS] E12 被击败显示正确冷却文案（[再部署 20s] / 部署：再部署冷却　远程冷却 20s）
+[P2D7][PASS] E8 双冷却独立显示（前线[再部署 15s] ≠ 远程[再部署 20s]）
+[P2D7][PASS] E9 失败界面可见且层级高于普通 HUD（部署已终止）
+[P2D7][PASS] E10 HUD 主信息列 18 个分区无重叠
+[P2D7][PASS] E10b 部署按钮区与单位 HP 行区无重叠
+[P2D7] 测试结束：PASS=64 FAIL=0 SCRIPT_ERROR=0
+[P2D7] 全部通过

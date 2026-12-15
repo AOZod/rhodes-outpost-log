@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[DEP-PROBE] 分辨率 tag=640 window=(1280, 720)
+[DEP-PROBE] 截图 probe_dep_init_640.png f=31
+[DEP-PROBE][OK] 初始 DP=0
+[DEP-PROBE] 截图 probe_dep_skill_dp6_640.png f=1905
+[DEP-PROBE][OK] 技能触发后 DP=6（实际 6）
+[DEP-PROBE][OK] 部署按钮 → 选位模式（state=1）
+[DEP-PROBE][OK] 进入选位不扣 DP（DP=6）
+[DEP-PROBE] 截图 probe_dep_invalid_hover_640.png f=1965
+[DEP-PROBE][OK] 无效位置不扣 DP、仍在选位（DP=6 state=1）
+[DEP-PROBE] 部署点=(560.0, 360.0)
+[DEP-PROBE] 截图 probe_dep_deployed_640.png f=2065
+[DEP-PROBE][NG] 有效位置部署成功：扣 6 DP（6→6）、单位在场
+[DEP-PROBE][NG] 600 tick 内单位未攻击（attacks=0）
+[DEP-PROBE] 截图 probe_dep_combat_640.png f=3360
+[DEP-PROBE][NG] 支援单位已攻击 0 次（敌群在场：普通虫+精英同画面）
+[DEP-PROBE] 截图 probe_dep_recall_cooldown_640.png f=3390
+[DEP-PROBE][NG] 撤回：进入冷却 0.0s（不返还 DP，DP=6）
+[DEP-PROBE] 波间开始：冷却=0.0（撤回时 0.0）
+[DEP-PROBE] 截图 probe_dep_wave_break_640.png f=3430
+[DEP-PROBE][NG] 波间 INTERMISSION 冷却继续（0.0 → 0.0）
+[DEP-PROBE] 截图 probe_dep_upgrade_pause_640.png f=3450
+[DEP-PROBE][OK] 升级面板弹出、行动暂停（冷却快照 0.0）
+[DEP-PROBE][OK] 选择升级后行动恢复（冷却继续）
+[DEP-PROBE] 截图 probe_dep_failed_640.png f=3550
+[DEP-PROBE][OK] 失败界面 + 部署终止（STOPPED 且不能再进入部署）
+[DEP-PROBE] 截图 probe_dep_restart_640.png f=3630
+[DEP-PROBE][OK] 重开归零：DP=0、IDLE、冷却 0
+[DEP-PROBE] 探针完成 res=640 总帧=3630

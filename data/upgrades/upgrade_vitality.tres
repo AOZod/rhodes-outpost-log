@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+upgrade_id = &"upgrade_vitality"
+display_name = "强健体魄"
+description = "最大生命 +15，并立即回复同等生命值。"
+category = 0
+rarity = 0
+max_level = 5
+effect_type = 0
+effect_value = 15.0

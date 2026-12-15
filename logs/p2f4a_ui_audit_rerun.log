@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[UIAUDIT] headless=false
+[UIAUDIT] 截图 01_main_menu.png f=60
+[UIAUDIT] 已按「开始行动」
+[UIAUDIT] 截图 02_game_hud.png f=300
+[UIAUDIT] 已喂入经验（触发真实升级会话）
+[UIAUDIT] 截图 04_upgrade.png f=320
+[UIAUDIT] 已选择升级候选 0
+[UIAUDIT] 已注入 ESC（进入暂停）
+[UIAUDIT] 截图 03_pause.png f=370
+[UIAUDIT] 已注入 ESC（继续行动）
+[UIAUDIT] 已注入致命伤害（进入失败结算）
+[UIAUDIT] 截图 05_failed.png f=420
+[UIAUDIT] 已按失败面板「重新行动」
+[UIAUDIT] 新局就绪，已注入测试短波次
+[UIAUDIT] 完整五波已通关
+[UIAUDIT] 截图 06_complete.png f=5020
+[UIAUDIT] 全部 6 界面截图完成

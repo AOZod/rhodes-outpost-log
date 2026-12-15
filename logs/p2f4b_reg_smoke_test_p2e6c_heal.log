@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2E6C] Godot version: 4.7.2-stable (official)
+[P2E6C][PASS] A1 前置：初始化 100/100
+[P2E6C][PASS] A1 受伤结算：final=25，HP 75（防御公式不变）
+[P2E6C][PASS] A1 heal(20) 精确恢复 20 → 95（实际 95.00）
+[P2E6C][PASS] A1 health_changed 发射且值正确（log 第 3 条 = (95, 100)）
+[P2E6C][PASS] A2 heal(100) 钳制不越 max_hp → 100（实际 100.00）
+[P2E6C][PASS] A3 heal(0)/heal(-5) 数值不变（实际 100.00）
+[P2E6C][PASS] A3 拒绝调用不发射 health_changed
+[P2E6C][PASS] A4 前置：伤害归零（apply_damage 路径）
+[P2E6C][PASS] A4 current_hp=0 时 heal 拒收——不可复活（实际 0.00）
+[P2E6C][PASS] A4 拒收不发射 health_changed（仅归零那次受伤发射）
+[P2E6C][PASS] A5 满血 heal 数值不越界（实际 100.00）
+[P2E6C][PASS] A5 满血 heal 合法发射 (100, 100)（初始 + heal 各一条）
+[P2E6C][PASS] A6 MAX_HP 升级同步回复不受影响：max 115，current 75+15=90
+[P2E6C][PASS] B1 前置：take_damage(30) → 75（统一防御公式）（实际 75.00）
+[P2E6C][PASS] B1 player.heal(20) → 95（实际 95.00）
+[P2E6C][PASS] B1 health_changed 恰发射一次（受伤+heal 各 1 条）
+[P2E6C][PASS] B2 死亡后 heal 拒收：HP 不变（不复活）（实际 95.00）
+[P2E6C][PASS] B2 is_dead 保持 true
+[P2E6C][PASS] B2 拒收不发射 health_changed
+[P2E6C][PASS] C 前置：第 1 波启动（开局）
+[P2E6C][PASS] C1 开局不回复：第 1 波 ACTIVE 期 HP 保持 100（实际 100.00）
+[P2E6C][PASS] C1 主动造伤：75（波间回复的唯一前置变化）（实际 75.00）
+[P2E6C][PASS] C1 开局无 heal 发射（连接后仅受伤 1 条）（log 1/1 条）
+[P2E6C][PASS] C8a 波内升级式暂停 20 帧冻结：无额外回复发射（log 1/1 条）
+[P2E6C][PASS] C8a 暂停期间波次保持 ACTIVE（计时冻结不切阶段）
+[P2E6C][PASS] C2 波间 1 信号：下一波序号 2
+[P2E6C][PASS] C2 波间 1 恰好回复一次：75 + 20 = 95（实际 95.00）
+[P2E6C][PASS] C2 heal 恰发射一次（log 2 条）（log 2/2 条）
+[P2E6C][PASS] C8b 波间暂停 15 帧冻结：无重复回复发射（log 2/2 条）
+[P2E6C][PASS] C8b 波间暂停不重发 intermission_started
+[P2E6C][PASS] C2 波间 2 信号：下一波序号 3
+[P2E6C][PASS] C2 波间 2 回复后 HP 100（钳制语义）（实际 100.00）
+[P2E6C][PASS] C2 前历次 heal 恰发射（log 3 条）（log 3/3 条）
+[P2E6C][PASS] C3 波间 3 信号：下一波序号 4
+[P2E6C][PASS] C3 波间 3 回复后 HP 100（钳制语义）（实际 100.00）
+[P2E6C][PASS] C3 前历次 heal 恰发射（log 4 条）（log 4/4 条）
+[P2E6C][PASS] C6 波间 4 信号：下一波序号 5
+[P2E6C][PASS] C6 波间 4 回复后仍 100（实际 100.00）
+[P2E6C][PASS] C6 heal 恰发射一次（log 5 条）（log 5/5 条）
+[P2E6C][PASS] C7 前置：run_completed 恰一次
+[P2E6C][PASS] C6 五波流程恰好 4 次波间回复
+[P2E6C][PASS] C7 COMPLETED 后无额外波间（60 帧观察）
+[P2E6C][PASS] C7 COMPLETED 后无额外 heal 发射（60 帧观察）（log 5/5 条）
+[P2E6C][PASS] C 全程 health_changed 序列精确匹配（钳制+恰好一次全链验证）
+[P2E6C][PASS] D 前置：致死伤害 → HP 0 + is_dead
+[P2E6C][PASS] D1 stop_run 后波次 STOPPED（波 1 计时归零不切波间）
+[P2E6C][PASS] D2 STOPPED 后不进入波间——无回复触发
+[P2E6C][PASS] D3 死亡链不进入完成流程
+[P2E6C][PASS] D4 60 帧后玩家保持死亡（无复活）
+[P2E6C][PASS] D4 hp_log 仅致死 1 条（无 heal 发射）
+[P2E6C][PASS] D5 再观察 30 帧：状态稳定不变
+[P2E6C] 全部通过

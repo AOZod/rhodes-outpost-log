@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/operator_player.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/combat/auto_attack_controller.gd" id="2_attack"]
+[ext_resource type="Script" path="res://scripts/progression/experience_manager.gd" id="3_exp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 8.0
+
+[node name="OperatorPlayer" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="PickupArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="AutoAttack" type="Node2D" parent="."]
+script = ExtResource("2_attack")
+
+[node name="Aim" type="Node2D" parent="AutoAttack"]
+
+[node name="SpearFx" type="Sprite2D" parent="AutoAttack/Aim"]
+visible = false
+
+[node name="Experience" type="Node" parent="."]
+script = ExtResource("3_exp")
+
+[node name="Camera2D" type="Camera2D" parent="."]

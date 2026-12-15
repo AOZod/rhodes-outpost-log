@@ -1,0 +1,92 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P3A] Godot version: 4.7.2-stable (official)
+[P3A][PASS] A1 默认 attack_mode = sector_thrust
+[P3A][PASS] A1 默认 sector_angle_degrees = 60
+[P3A][PASS] A1 默认 pickup_range = 12
+[P3A][PASS] A1 默认 visual_id = fang
+[P3A][PASS] A1 默认 skill_data 为空（无技能合法）
+[P3A][PASS] A1 空 id/名 → is_valid false
+[P3A][PASS] A2 芬身份：operator_id=fang / display_name=芬
+[P3A][PASS] A2 芬职业/分支 id 不变
+[P3A][PASS] A2 芬职业/分支显示名不变
+[P3A][PASS] A2 芬 HP 100 / 速度 120
+[P3A][PASS] A2 芬防御 20 / 攻击 20
+[P3A][PASS] A2 芬攻击间隔 1.2 / 范围 44
+[P3A][PASS] A2 芬拾取半径 12（数据化后不变）
+[P3A][PASS] A2 芬攻击模式 sector_thrust / 扇形 60°
+[P3A][PASS] A2 芬视觉标识 = fang
+[P3A][PASS] A2 芬 skill_data 解析为 fang_skill_1.tres（技能归属干员）
+[P3A][PASS] A2 技能身份不变：冲锋号令·α型 / fang_command_alpha
+[P3A][PASS] A2 芬资源 is_valid true
+[P3A][PASS] A3 负例：max_hp=0 拒绝
+[P3A][PASS] A3 负例：attack_interval=0 拒绝
+[P3A][PASS] A3 负例：未知攻击模式拒绝
+[P3A][PASS] A3 负例：扇形角度 0 拒绝
+[P3A][PASS] A3 负例：扇形角度 361 拒绝
+[P3A][PASS] A3 负例：负拾取半径拒绝
+[P3A][PASS] A3 负例：非法技能引用拒绝
+[P3A][PASS] A3 负例：空 operator_id 拒绝
+[P3A][PASS] A4 无技能干员 is_valid true
+[P3A][PASS] A5 芬原资源未被负例污染
+[P3A][PASS] B1 副本 attack_mode 拷贝自干员数据
+[P3A][PASS] B1 副本 sector_angle = 60° 弧度（实际 1.0472）
+[P3A][PASS] B1 副本 pickup_range = 12
+[P3A][PASS] B1 副本 attack_range = 44（六属性拷贝抽查）
+[P3A][PASS] B1 stat_changed 通知含 attack_mode 与 sector_angle
+[P3A][PASS] B2 自定义 90° → 副本 sector_angle = π/2
+[P3A][PASS] B2 自定义拾取半径 20 → 副本生效
+[P3A][PASS] B3 角度 0 钳制到 1°（防永远挥空）
+[P3A][PASS] B3 角度 500 钳制到 360°
+[P3A][PASS] B4 玩家拾取区半径 = 干员数据 12（芬不变）
+[P3A][PASS] B4 自定义拾取半径 20 → 拾取区同步
+[P3A][PASS] C1 默认 60°：正前敌(30px)命中 30→10
+[P3A][PASS] C1 默认 60°：侧向 90° 敌(40px)不受伤
+[P3A][PASS] C2 自定义 180°：正前敌命中 30→10
+[P3A][PASS] C2 自定义 180°：侧向 90° 敌命中 30→10（数据生效）
+[P3A][PASS] C2 自定义 180°：身后 180° 敌不受伤
+WARNING: AutoAttackController: 干员攻击模式不受本组件支持，自动攻击保持禁用。
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] setup (res://scripts/combat/auto_attack_controller.gd:102)
+       [1] _apply_operator_data (res://scripts/actors/operator_player.gd:80)
+       [2] _ready (res://scripts/actors/operator_player.gd:62)
+       [3] _build_attack_fixture (res://tests/smoke_test_p3a_operator_data.gd:257)
+       [4] _tick (res://tests/smoke_test_p3a_operator_data.gd:115)
+[P3A][PASS] C3 未知攻击模式：组件判定不支持
+[P3A][PASS] C3 未知攻击模式：30 帧内正前敌不受伤（攻击禁用）
+[P3A][PASS] D1 干员数据技能：技能控制器已装配
+[P3A][PASS] D1 控制器数据 == fang.tres 的 skill_data（同一资源实例）
+[P3A][PASS] D1 技力上限 30（技能数值不变）
+[P3A][PASS] D2 关卡回退：无技能干员 + 关卡配置 → 控制器装配
+[P3A][PASS] D2 回退源 == 关卡配置 skill_data
+WARNING: GameWorld: 干员与关卡均未配置合法技能数据，技能系统不启动。
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _setup_skill_system (res://scripts/game/game_world.gd:126)
+       [1] _ready (res://scripts/game/game_world.gd:81)
+       [2] _build_world (res://tests/smoke_test_p3a_operator_data.gd:299)
+       [3] _tick (res://tests/smoke_test_p3a_operator_data.gd:143)
+[P3A][PASS] D3 双空：无技能干员 + 无关卡配置 → 不装配技能控制器
+[P3A][PASS] D3 双空：不创建 DP 管理器
+[P3A][PASS] D4 优先级：干员数据技能优先于关卡配置
+[P3A][PASS] E1 未注入技能：技力数值部分正常
+[P3A][PASS] E1 未注入技能：不含硬编码芬技能名
+[P3A][PASS] E2 注入技能后文本逐字：冲锋号令·α型　技力 10/30（实际 冲锋号令·α型　技力 10/30）
+[P3A][PASS] E3 其他干员技能名来自自身数据
+[P3A][PASS] E4 空注入：仅数值部分
+[P3A][PASS] F1 芬 visual_id → 芬贴图 (12.0, 16.0)
+WARNING: OperatorPlayer: 未支持的视觉标识 "p3a_unknown_visual"，回退默认贴图。
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _apply_visual (res://scripts/actors/operator_player.gd:92)
+       [1] _apply_operator_data (res://scripts/actors/operator_player.gd:79)
+       [2] _ready (res://scripts/actors/operator_player.gd:62)
+       [3] _run_group_f (res://tests/smoke_test_p3a_operator_data.gd:486)
+       [4] _tick (res://tests/smoke_test_p3a_operator_data.gd:160)
+[P3A][PASS] F2 未知 visual_id 回退默认贴图（无错误）
+[P3A][PASS] F3 空 visual_id 视为默认
+[P3A][PASS] G1 main.tscn 装配：技能名经数据链显示（冲锋号令·α型　技力 0/30）
+[P3A][PASS] G1 main.tscn 装配：技能数据来自 fang.tres
+[P3A][PASS] G1 main.tscn 装配：运行时副本扇形 60°
+[P3A] 全部通过

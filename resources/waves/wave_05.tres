@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/waves/wave_data.gd" id="1_wave"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/elite_originium_slug.tscn" id="2_elitescene"]
+[ext_resource type="Resource" path="res://data/enemies/elite_originium_slug.tres" id="3_elitedata"]
+
+[resource]
+script = ExtResource("1_wave")
+wave_number = 5
+duration_seconds = 60.0
+spawn_interval = 1.2
+max_alive = 24
+elite_enemy_scene = ExtResource("2_elitescene")
+elite_enemy_data = ExtResource("3_elitedata")
+elite_count_on_start = 1
+fast_enemy_chance = 0.25
+ranged_enemy_chance = 0.15

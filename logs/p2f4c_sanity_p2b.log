@@ -1,0 +1,99 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2BS] Godot version: 4.7.2-stable (official)
+ERROR: Condition "!int_resources.has(id)" is true. Returning: ERR_INVALID_PARAMETER
+   at: _parse_sub_resource (scene/resources/resource_format_text.cpp:114)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tests/smoke_test_p2b_system.gd:34)
+ERROR: Parse Error: Invalid parameter. [Resource file res://scenes/ui/hud.tscn:181]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:293)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tests/smoke_test_p2b_system.gd:34)
+ERROR: Failed loading resource: res://scenes/ui/hud.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tests/smoke_test_p2b_system.gd:34)
+ERROR: res://scenes/main/main.tscn:31 - Parse Error: [ext_resource] referenced non-existent resource at: res://scenes/ui/hud.tscn.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tests/smoke_test_p2b_system.gd:34)
+WARNING: Node 'HUDLayer/HUD' was modified from inside an instance, but it has vanished.
+   at: instantiate (scene/resources/packed_scene.cpp:312)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tests/smoke_test_p2b_system.gd:34)
+ERROR: Node not found: "HUDLayer/HUD" (relative to "/root/Main").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] @implicit_ready (res://scripts/main/main.gd:22)
+ERROR: Node not found: "UpgradeController" (relative to "/root/Main").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] @implicit_ready (res://scripts/main/main.gd:23)
+SCRIPT ERROR: Attempt to call function 'setup_operator' in base 'null instance' on a null instance.
+   at: _ready (res://scripts/main/main.gd:31)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://scripts/main/main.gd:31)
+[P2BS][FAIL] 主场景节点引用缺失：container=true spawner=true world=true player=true hud=false
+[P2BS][PASS] C15 Spawner 生成 3 个敌人，容器计数=3
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+   at: _check_manual_enemy_count (res://tests/smoke_test_p2b_system.gd:123)
+   GDScript backtrace (most recent call first):
+       [0] _check_manual_enemy_count (res://tests/smoke_test_p2b_system.gd:123)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:51)
+[P2BS][FAIL] C17/C18 计数异常：2（预期 3）
+[P2BS][PASS] C19 最大存活上限生效：count=8，第 9 次生成被拒绝
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _check_hud_health (res://tests/smoke_test_p2b_system.gd:176)
+   GDScript backtrace (most recent call first):
+       [0] _check_hud_health (res://tests/smoke_test_p2b_system.gd:176)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:59)
+[P2BS][FAIL] D20 生成器未停止：spawning=true action_active=true
+[P2BS][PASS] D21 玩家死亡后敌人停止追逐（位移 0.00 px）
+[P2BS][PASS] D22 死亡后自动攻击停止：范围内敌人未被命中
+SCRIPT ERROR: Cannot call method 'get_node' on a null value.
+   at: _check_failed_panel (res://tests/smoke_test_p2b_system.gd:240)
+   GDScript backtrace (most recent call first):
+       [0] _check_failed_panel (res://tests/smoke_test_p2b_system.gd:240)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:68)
+ERROR: Condition "!int_resources.has(id)" is true. Returning: ERR_INVALID_PARAMETER
+   at: _parse_sub_resource (scene/resources/resource_format_text.cpp:114)
+   GDScript backtrace (most recent call first):
+       [0] _reload_scene (res://tests/smoke_test_p2b_system.gd:249)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:69)
+ERROR: Parse Error: Invalid parameter. [Resource file res://scenes/ui/hud.tscn:181]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:293)
+   GDScript backtrace (most recent call first):
+       [0] _reload_scene (res://tests/smoke_test_p2b_system.gd:249)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:69)
+ERROR: Failed loading resource: res://scenes/ui/hud.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _reload_scene (res://tests/smoke_test_p2b_system.gd:249)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:69)
+ERROR: res://scenes/main/main.tscn:31 - Parse Error: [ext_resource] referenced non-existent resource at: res://scenes/ui/hud.tscn.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+   GDScript backtrace (most recent call first):
+       [0] _reload_scene (res://tests/smoke_test_p2b_system.gd:249)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:69)
+WARNING: Node 'HUDLayer/HUD' was modified from inside an instance, but it has vanished.
+   at: instantiate (scene/resources/packed_scene.cpp:312)
+   GDScript backtrace (most recent call first):
+       [0] _reload_scene (res://tests/smoke_test_p2b_system.gd:249)
+       [1] _tick (res://tests/smoke_test_p2b_system.gd:69)
+ERROR: Node not found: "HUDLayer/HUD" (relative to "/root/Main").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] @implicit_ready (res://scripts/main/main.gd:22)
+ERROR: Node not found: "UpgradeController" (relative to "/root/Main").
+   at: get_node (scene/main/node.cpp:1975)
+   GDScript backtrace (most recent call first):
+       [0] @implicit_ready (res://scripts/main/main.gd:23)
+SCRIPT ERROR: Attempt to call function 'setup_operator' in base 'null instance' on a null instance.
+   at: _ready (res://scripts/main/main.gd:31)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://scripts/main/main.gd:31)
+[P2BS][FAIL] D23 重载后节点缺失
+[P2BS][FAIL] D23 重载后找不到 HUD
+[P2BS][FAIL] D23 重新开始按钮引用失效
+[P2BS][FAIL] D23 二次重载后节点缺失
+[P2BS] 失败 7 项

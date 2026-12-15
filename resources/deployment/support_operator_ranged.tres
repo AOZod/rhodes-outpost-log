@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DeployableOperatorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/deployment/deployable_operator_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+unit_id = &"support_operator_ranged"
+display_name = "远程支援干员"
+visual_variant = &"ranged"
+dp_cost = 8
+max_deployed_count = 1
+max_hp = 55.0
+defense = 5.0
+attack_damage = 12.0
+attack_interval = 2.0
+attack_range = 180.0
+redeploy_cooldown = 20.0
+blocks_enemies = false

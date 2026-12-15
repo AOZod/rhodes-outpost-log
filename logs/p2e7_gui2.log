@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[P2E7GUI] headless=false
+[P2E7GUI] 窗口客户区：(1280, 720)
+[P2E7GUI] 敌人已出现：1 只
+[P2E7GUI][PASS] A1 自动攻击后战场浮字生成（1 个）
+[P2E7GUI][PASS] A2 浮字文本全部为伤害数字（1 个）
+[P2E7GUI] 截图 01_damage_numbers_1280x720.png f=523
+[P2E7GUI] 3 次注入后 HP=12.5（12.5%）
+[P2E7GUI][PASS] A3 低血态：HealthBar fill 切换为琥珀警告样式
+[P2E7GUI][PASS] A3 低血脉动 Tween 激活
+[P2E7GUI] 截图 02_low_hp_1280x720.png f=543
+[P2E7GUI][PASS] A5 致死白闪：modulate=(3,3,3,1) 同帧生效
+[P2E7GUI][PASS] A5 大伤害浮字 "999" 同帧生成（前计数 1）
+[P2E7GUI] 截图 03_kill_flash_1280x720.png f=547
+[P2E7GUI][PASS] A4 回复后：fill 还原正常样式（非琥珀警告）
+[P2E7GUI][PASS] A4 回复后：脉动停止 + modulate 复位
+[P2E7GUI] 截图 04_healed_1280x720.png f=562
+[P2E7GUI] RESULT pass=8 fail=0
+[P2E7GUI] P2-E7 GUI 验证完成

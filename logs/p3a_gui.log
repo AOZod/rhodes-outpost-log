@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[P3AGUI] headless=false
+[P3AGUI] 窗口客户区：(1280, 720)
+[P3AGUI][PASS] A1 芬贴图尺寸 12×16（实际 (12.0, 16.0)）
+[P3AGUI][PASS] A2 运行时扇形角度 = 60°（实际 60.0°）
+[P3AGUI][PASS] A2 运行时攻击模式 = sector_thrust
+[P3AGUI][PASS] A2 攻击组件判定模式受支持
+[P3AGUI][PASS] A3 HUD 技能行含技能名（冲锋号令·α型　技力 3/30）
+[P3AGUI] 敌人已出现：1 只
+[P3AGUI][PASS] A4 扇形闪光张角 = -30° ~ +30°（实际 -30.0° ~ 30.0°）
+[P3AGUI][PASS] A4 闪光半径 = 攻击范围 44（实际 44.0）
+[P3AGUI] 截图 01_battle_hit_1280x720.png f=492
+[P3AGUI] RESULT pass=7 fail=0

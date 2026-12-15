@@ -1,0 +1,35 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/game/game_world.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/actors/operator_player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="Resource" path="res://data/operators/fang.tres" id="5_fang"]
+[ext_resource type="Script" path="res://scripts/progression/upgrade_controller.gd" id="6_ctrl"]
+[ext_resource type="Resource" path="res://data/upgrades/upgrade_vitality.tres" id="7_u1"]
+[ext_resource type="Resource" path="res://data/upgrades/upgrade_sharpen.tres" id="8_u2"]
+[ext_resource type="Resource" path="res://data/upgrades/upgrade_spear_mastery.tres" id="9_u3"]
+[ext_resource type="Resource" path="res://data/upgrades/upgrade_swift.tres" id="10_u4"]
+[ext_resource type="Resource" path="res://data/upgrades/upgrade_looting.tres" id="11_u5"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_script")
+
+[node name="GameSession" type="Node" parent="."]
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="GameWorld" parent="WorldRoot" instance=ExtResource("2_world")]
+
+[node name="OperatorPlayer" parent="WorldRoot/GameWorld/Operators" instance=ExtResource("3_player")]
+position = Vector2(640, 360)
+operator_data = ExtResource("5_fang")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+follow_viewport_enabled = false
+
+[node name="HUD" parent="HUDLayer" instance=ExtResource("4_hud")]
+
+[node name="UpgradeController" type="Node" parent="."]
+script = ExtResource("6_ctrl")
+upgrades = [ExtResource("7_u1"), ExtResource("8_u2"), ExtResource("9_u3"), ExtResource("10_u4"), ExtResource("11_u5")]

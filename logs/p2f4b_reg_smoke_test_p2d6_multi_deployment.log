@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2D6] Godot version: 4.7.2-stable (official)
+[P2D6][PASS] A1 前线资源正常加载（support_operator_prototype）
+[P2D6][PASS] A2 远程资源正常加载（support_operator_ranged）
+[P2D6][PASS] A3 unit_id 不重复（support_operator_prototype / support_operator_ranged）
+[P2D6][PASS] A4 前线费用=6
+[P2D6][PASS] A5 远程费用=8
+[P2D6][PASS] A6 前线 max_hp=120
+[P2D6][PASS] A7 远程 max_hp=55
+[P2D6][PASS] A8 前线 blocks_enemies=true（阻挡敌人）
+[P2D6][PASS] A9 远程 blocks_enemies=false（不阻挡敌人）
+[P2D6][PASS] A10 静态 Resource 不保存运行时 HP（单位受伤 120.0→114.5、资源 max_hp=120 不变）
+[P2D6][PASS] A11 静态 Resource 不保存冷却状态（冷却在 controller/unit）
+[P2D6][PASS] B1 初始 active_units 为空（在场 0 名）
+[P2D6][PASS] B2 DP=14 部署前线成功；B3 扣 6 → DP=8
+[P2D6][PASS] B4 继续部署远程成功；B5 扣 8 → DP=0
+[P2D6][PASS] B6 两名单位同时在场（前线+远程，在场 2 名）
+[P2D6][PASS] B15 每实例独立运行时 HP（前线 120 不受影响、远程 55→49.2857 独立扣血）
+[P2D6][PASS] B7 在场 2 名后不能部署第三个（选位拒绝）
+[P2D6][PASS] B8 同种单位不能超过数量上限（前线在场时前线选位拒绝）
+[P2D6][PASS] B10 部署位置无效不扣 DP（DP=36 不变）
+[P2D6][PASS] B11 取消部署不扣 DP（回聚合状态，DP=36）
+[P2D6][PASS] B12 第二单位部署失败不影响第一单位（引用/HP 不变）
+[P2D6][PASS] B13 一个单位死亡不删除另一个（远程死亡，前线存活）
+[P2D6][PASS] B14a 单位死亡后另一名攻击继续（前线攻击 1 次）
+[P2D6][PASS] B14 一名单位撤回不影响另一名攻击（撤回远程后前线攻击 1 次）
+[P2D6][PASS] C1 前线撤回启动 15 秒冷却
+[P2D6][PASS] C2 远程撤回启动 20 秒冷却
+[P2D6][PASS] C9 升级暂停冻结两种冷却（前线 14.50 / 远程 19.50 逐位不变）
+[P2D6][PASS] C10 波间（行动激活）冷却继续推进（14.500 → 14.000）
+[P2D6][PASS] C5 前线冷却结束不清远程冷却（远程剩余 5.00）
+[P2D6][PASS] C4 远程冷却期间仍可部署前线单位（部署成功）
+[P2D6][PASS] C6 远程冷却结束不清前线冷却（前线剩 10.02 继续推进）
+[P2D6][PASS] C11 冷却结束后仍需要 DP（DP=0 → dp_insufficient）
+[P2D6][PASS] C7 两种单位都死亡各自启动一次冷却（15.0s / 20.0s）
+[P2D6][PASS] C8 重复死亡信号不重复启动冷却（15.00 不变）
+[P2D6][PASS] C12 新实例部署时 HP 满值（120/120）
+[P2D6][PASS] D1 前线攻击力=8（HP 30→10.00）
+[P2D6][PASS] D4 远程攻击力=12（同敌再结算）
+[P2D6][PASS] D7 两名单位分别攻击同一敌人（30-8-12=10）
+[P2D6][PASS] D2 前线攻击间隔 1.5s（60 帧无二次攻击）
+[P2D6][PASS] D2b 前线 110 帧（>90 帧间隔）恰 1 次新攻击
+[P2D6][PASS] D5 远程攻击间隔 2.0s（110 帧无二次攻击）
+[P2D6][PASS] D8 两名单位攻击冷却互不影响（前线 1.5s 先到期、远程 2.0s 未到）
+[P2D6][PASS] D3 前线攻击范围=100（120px 外敌不受击）
+[P2D6][PASS] D6 远程攻击范围=180（150px 敌受 12 伤 → HP=18）
+[P2D6][PASS] D9 精英源石虫可受部署单位攻击（120→108）
+[P2D6][PASS] D10 目标死亡后不继续扣血（died 恰 1 次、死后二次伤害幂等）
+[P2D6][PASS] D11 升级暂停期间两单位攻击冻结（90 帧零攻击）
+[P2D6][PASS] D12 波间（行动激活）两单位继续攻击（共 1 次）
+[P2D6][PASS] D13 STOPPED 后两单位不再攻击（90 帧零攻击）
+[P2D6][PASS] E1 无支援单位时敌人选择芬
+[P2D6][PASS] E2 只有前线单位时敌人选择前线单位
+[P2D6][PASS] E3 只有远程单位时敌人选择远程单位
+[P2D6][PASS] E4 三个有效目标共存时各敌正确选择合法目标（A→远程 B→芬 C→前线）
+[P2D6][PASS] E5 新目标明显更近时切换（敌 B →远程）
+[P2D6][PASS] E6 当前目标仍有效时不频繁切换（60 帧目标稳定）
+[P2D6][PASS] E7 前线撤回后敌人正确重新索敌（C→芬）
+[P2D6][PASS] E8 远程单位死亡后敌人正确重新索敌（B→芬）
+[P2D6][PASS] E9 多敌同时攻击一个单位不绕过无敌窗（首触 114.5455，35 帧内不再降）
+[P2D6][PASS] E11 玩家与部署单位的无敌窗相互独立（玩家窗内拦截、单位独立扣血）
+[P2D6][PASS] E12 目标离开 ContactArea 后停止该目标伤害（60 帧 HP 不变）
+[P2D6][PASS] E13 body_exited 后追逐目标回区按首触语义续接伤害
+[P2D6][PASS] F1 前线单位阻挡敌人（间距 15.0）
+[P2D6][PASS] F2 敌人不能穿过前线单位（推进被挡在 15.0）
+[P2D6][PASS] F3 远程单位不阻挡敌人（敌人贴至 12.0——mask 21 不含层 32）
+[P2D6][PASS] F4 敌人 ContactArea 检测远程单位（mask 50 含层 32）
+[P2D6][PASS] F5 远程单位仍能被敌人攻击（55.0→49.3）
+[P2D6][PASS] F6 两种单位都不阻挡玩家（玩家 mask=1 不含单位层 16/32）
+[P2D6][PASS] F7 敌人之间碰撞保持正常（间距 20.0）
+[P2D6][PASS] F8 墙体碰撞正常（敌停在 x=60.0，墙内沿 16+5）
+[P2D6][PASS] F9 部署位置检查覆盖两种单位类型（前线在场时远程近点被拒）
+[P2D6][PASS] F10 两个部署单位不能完全重叠部署（间距 4px 拒绝）
+[P2D6][PASS] F9b 远点部署远程成功（位置检查按类型覆盖）
+[P2D6][PASS] G1 两个部署按钮正常显示（前线支援 6 DP｜远程支援 8 DP）
+[P2D6][PASS] G2 两个单位独立 HP 显示（前线 96/120｜远程 40/55）
+[P2D6][PASS] G3 两种冷却分别显示（前线'再部署 15s'｜远程保持'撤回远程'）
+[P2D6][PASS] G4 前线撤回后远程状态保持（远程 HP 行可见）
+[P2D6][PASS] G5 远程死亡后前线状态保持（前线冷却 15s 显示不变）
+[P2D6][PASS] G6 升级暂停冻结所有相关战斗逻辑（双单位 90 帧零攻击）
+[P2D6][PASS] G7 波间两名单位继续战斗（共 3 次攻击）
+[P2D6][PASS] G8 玩家死亡后部署系统 STOPPED
+[P2D6][PASS] G9 COMPLETED 后部署系统停止（幂等终止）
+[P2D6][PASS] G10 set_action_active(true) 不能复活 STOPPED（选位拒绝）
+[P2D6][PASS] G11 重新开始后 DP 和部署状态正确重置（IDLE/0 单位/DP 0/双冷却 0）
+[P2D6][PASS] G12 640x360 布局结构正确（双按钮+双 HP 行装配完成）
+[P2D6][PASS] G13 800x600 布局结构正确（同一场景自适应，视觉由探针截图验证）
+[P2D6] 测试结束：PASS=85 FAIL=0
+[P2D6] 全部通过

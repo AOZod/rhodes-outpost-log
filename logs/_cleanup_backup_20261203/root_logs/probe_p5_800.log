@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[P5-PROBE] 分辨率 tag=800 window=(800, 600)
+[P5-PROBE] 校准 win=(800.0, 600.0) vis=(640.0, 360.0) final_xf=[X: (1.0, 0.0), Y: (0.0, 1.0), O: (80.0, 120.0)]
+[P5-PROBE] 截图 probe_p5_init_800.png f=31
+[P5-PROBE][OK] 初始 DP=0
+[P5-PROBE] 截图 probe_p5_skill_dp6_800.png f=1905
+[P5-PROBE][OK] 技能触发后 DP=6（实际 6）
+[P5-PROBE][OK] 部署按钮 → 选位模式
+[P5-PROBE] 部署点=(540.0, 280.0) player=(640.0, 360.0) 距最近敌=97px
+[P5-PROBE] warp(deploy) world=(540.0, 280.0) → window=(300.0, 220.0)
+[P5-PROBE] warp 回读：vp_mouse=(220.0, 100.0) → world=(540.0, 280.0)（目标 (540.0, 280.0)）
+[P5-PROBE] 截图 probe_p5_deployed_full_hp_800.png f=2015
+[P5-PROBE][OK] 部署成功：扣 6 DP（6→0）、初始 HP=80.0
+[P5-PROBE] 单位攻击 #1（敌 HP 剩 14.0）
+[P5-PROBE] 敌人索敌： targeting_unit=1 targeting_player=5
+[P5-PROBE][OK] 敌人选择支援单位为目标（1 只朝单位）
+[P5-PROBE] 截图 probe_p5_combat_swarm_800.png f=2083
+[P5-PROBE][OK] 敌-单位碰撞聚集：多敌把单位当追逐目标（画面=围攻）
+[P5-PROBE] 单位攻击 #2（敌 HP 剩 6.0）
+[P5-PROBE] 单位攻击 #3（敌 HP 剩 0.0）
+[P5-PROBE] 单位攻击 #4（敌 HP 剩 22.0）
+[P5-PROBE] 截图 probe_p5_hp_decline_800.png f=2381
+[P5-PROBE][OK] 支援单位 HP 下降（当前 47.3 / 80）
+[P5-PROBE] 单位攻击 #5（敌 HP 剩 14.0）
+[P5-PROBE] 单位攻击 #6（敌 HP 剩 6.0）
+[P5-PROBE] 单位攻击 #7（敌 HP 剩 0.0）
+[P5-PROBE] 截图 probe_p5_elite_combat_800.png f=2653
+[P5-PROBE][OK] 精英+普通源石虫共同攻击部署单位（精英距单位 <40px 同框）
+[P5-PROBE] 单位攻击 #8（敌 HP 剩 112.0、精英）
+[P5-PROBE] 单位攻击 #9（敌 HP 剩 104.0、精英）
+[P5-PROBE] 被击败后索敌： targeting_unit=-1 targeting_player=5
+[P5-PROBE] 截图 probe_p5_defeated_800.png f=2832
+[P5-PROBE][OK] 支援单位被击败 → 进入再部署冷却（不返还 DP）
+[P5-PROBE][OK] 被击败不返还 DP（DP=0）
+[P5-PROBE][OK] 被击败后敌人重新选择芬（6 只朝玩家）
+[P5-PROBE] 部署点=(740.0, 440.0) player=(640.0, 360.0) 距最近敌=118px
+[P5-PROBE] warp(deploy) world=(740.0, 440.0) → window=(500.0, 380.0)
+[P5-PROBE] warp 回读：vp_mouse=(398.0, 283.0) → world=(718.0, 463.0)（目标 (740.0, 440.0)）
+[P5-PROBE] 截图 probe_p5_redeploy_full_hp_800.png f=3836
+[P5-PROBE][OK] 再部署成功：新实例满血 80.0
+[P5-PROBE] 截图 probe_p5_recalled_800.png f=3876
+[P5-PROBE][OK] 主动撤回进入冷却
+[P5-PROBE][OK] 撤回不返还 DP（DP=6）
+[P5-PROBE][OK] 撤回文案区分（部署：支援单位已撤回　冷却 15s）
+[P5-PROBE] 截图 probe_p5_upgrade_pause_800.png f=3936
+[P5-PROBE][OK] 升级面板弹出、行动暂停
+[P5-PROBE] 升级面板未弹出（等级已达上限池），跳过暂停演示
+[P5-PROBE] 部署点=(740.0, 440.0) player=(640.0, 360.0) 距最近敌=111px
+[P5-PROBE] warp(deploy) world=(740.0, 440.0) → window=(500.0, 380.0)
+[P5-PROBE] warp 回读：vp_mouse=(442.0, 264.0) → world=(762.0, 444.0)（目标 (740.0, 440.0)）
+[P5-PROBE] 第二次部署成功（波间佐证单位就位）
+[P5-PROBE] 单位攻击 #10（敌 HP 剩 22.0）
+[P5-PROBE] 单位攻击 #11（敌 HP 剩 0.0）
+[P5-PROBE] 单位攻击 #12（敌 HP 剩 0.0）
+[P5-PROBE] 截图 probe_p5_intermission_800.png f=5054
+[P5-PROBE][OK] 波间单位继续作战（攻击 10 → 12）
+[P5-PROBE] 芬瞬移到单位位置 (740.0, 440.0)（穿行佐证）
+[P5-PROBE] 单位攻击 #13（敌 HP 剩 0.0）
+[P5-PROBE] 截图 probe_p5_pass_through_800.png f=5094
+[P5-PROBE][OK] 芬不被部署单位阻挡（落点距单位 2.0px）
+[P5-PROBE] 关闭保活 → 玩家自然死亡
+[P5-PROBE] 截图 probe_p5_failed_800.png f=5154
+[P5-PROBE][OK] 玩家死亡 → 行动终止（部署/敌人全停）
+[P5-PROBE] 截图 probe_p5_restart_800.png f=5244
+[P5-PROBE][OK] 重开归零（IDLE / DP=0）
+[P5-PROBE] 全流程完成（800）

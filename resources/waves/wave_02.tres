@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/waves/wave_data.gd" id="1_wave"]
+
+[resource]
+script = ExtResource("1_wave")
+wave_number = 2
+duration_seconds = 60.0
+spawn_interval = 1.8
+max_alive = 12
+elite_count_on_start = 0
+fast_enemy_chance = 0.1

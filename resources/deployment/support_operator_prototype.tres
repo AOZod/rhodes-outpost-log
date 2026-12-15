@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DeployableOperatorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/deployment/deployable_operator_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+unit_id = &"support_operator_prototype"
+display_name = "临时支援干员"
+visual_variant = &""
+dp_cost = 6
+max_deployed_count = 1
+max_hp = 120.0
+defense = 10.0
+attack_damage = 8.0
+attack_interval = 1.5
+attack_range = 100.0
+redeploy_cooldown = 15.0

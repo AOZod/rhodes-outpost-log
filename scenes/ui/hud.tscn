@@ -1,0 +1,692 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="2_panel"]
+[ext_resource type="Theme" path="res://resources/ui/game_theme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sheet"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.07, 0.08, 0.11, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.55, 0.62, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud"]
+font_size = 10
+font_color = Color(0.92, 0.94, 0.9, 1)
+outline_size = 2
+outline_color = Color(0.08, 0.09, 0.11, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 9
+font_color = Color(0.72, 0.76, 0.82, 1)
+outline_size = 2
+outline_color = Color(0.08, 0.09, 0.11, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_group"]
+font_size = 9
+font_color = Color(0.85, 0.72, 0.29, 1)
+outline_size = 2
+outline_color = Color(0.08, 0.07, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_failed"]
+font_size = 16
+font_color = Color(0.88, 0.55, 0.5, 1)
+outline_size = 2
+outline_color = Color(0.08, 0.09, 0.11, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_complete"]
+font_size = 16
+font_color = Color(0.55, 0.85, 0.62, 1)
+outline_size = 2
+outline_color = Color(0.08, 0.09, 0.11, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pause"]
+font_size = 16
+font_color = Color(0.82, 0.86, 0.95, 1)
+outline_size = 2
+outline_color = Color(0.08, 0.09, 0.11, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.133, 0.149, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.44, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.878, 0.333, 0.333, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exp_bg"]
+bg_color = Color(0.133, 0.149, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.44, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exp_fill"]
+bg_color = Color(0.29, 0.82, 0.9, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wave_fill"]
+bg_color = Color(0.85, 0.72, 0.29, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_elite"]
+font_size = 12
+font_color = Color(0.98, 0.62, 0.31, 1)
+outline_size = 3
+outline_color = Color(0.1, 0.05, 0.03, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_skill_alert"]
+font_size = 12
+font_color = Color(0.95, 0.82, 0.35, 1)
+outline_size = 3
+outline_color = Color(0.08, 0.07, 0.03, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_skill_fill"]
+bg_color = Color(0.72, 0.55, 0.95, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unit_hp_fill"]
+bg_color = Color(0.45, 0.85, 0.95, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ranged_hp_fill"]
+bg_color = Color(0.78, 0.55, 0.9, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_placement"]
+font_size = 12
+font_color = Color(0.45, 0.85, 0.95, 1)
+outline_size = 3
+outline_color = Color(0.03, 0.08, 0.1, 1)
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="EliteAlertLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 14.0
+offset_bottom = 30.0
+grow_horizontal = 2
+text = "精英敌人出现！"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_elite")
+
+[node name="SkillAlertLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 32.0
+offset_bottom = 48.0
+grow_horizontal = 2
+text = "技能发动！"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_skill_alert")
+
+[node name="PlacementHintLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 50.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "选择部署位置　左键确认 / 右键或 Esc 取消"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_placement")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "《罗德岛外勤记录》"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="OperatorLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "当前干员：—"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="GroupStatusLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "── 干员状态 ──"
+label_settings = SubResource("LabelSettings_group")
+
+[node name="HealthRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/HealthRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 0)
+text = "生命：100/100"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 6)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "攻击：—　范围：—　速度：—"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="SkillRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SkillLabel" type="Label" parent="MarginContainer/VBoxContainer/SkillRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 0)
+text = "冲锋号令·α型　技力 0/30"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="SkillBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/SkillRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 6)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_skill_fill")
+max_value = 30.0
+value = 0.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "等级：1"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="ExperienceRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ExperienceLabel" type="Label" parent="MarginContainer/VBoxContainer/ExperienceRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 0)
+text = "经验：0/10"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="ExperienceBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/ExperienceRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 6)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_exp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_exp_fill")
+max_value = 10.0
+value = 0.0
+show_percentage = false
+
+[node name="GroupCombatLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "── 战况与部署 ──"
+label_settings = SubResource("LabelSettings_group")
+
+[node name="EnemyCountLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "当前敌人数量：0"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="WaveRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="WaveLabel" type="Label" parent="MarginContainer/VBoxContainer/WaveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(160, 0)
+text = "第 1/5 波　剩余 01:00"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="WaveBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/WaveRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 5)
+layout_mode = 2
+size_flags_horizontal = 0
+visible = false
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wave_fill")
+max_value = 60.0
+value = 60.0
+show_percentage = false
+
+[node name="DPLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "DP 0"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="DeployStatusLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "部署：未部署"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="DeployButton" type="Button" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+theme = ExtResource("3_theme")
+custom_minimum_size = Vector2(120, 22)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "前线支援 6 DP"
+
+[node name="DeployButtonRanged" type="Button" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+theme = ExtResource("3_theme")
+custom_minimum_size = Vector2(120, 22)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "远程支援 8 DP"
+
+[node name="UnitHpRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="UnitHpName" type="Label" parent="MarginContainer/VBoxContainer/UnitHpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "临时支援干员"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="UnitHpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/UnitHpRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_unit_hp_fill")
+max_value = 120.0
+value = 120.0
+show_percentage = false
+
+[node name="UnitHpValue" type="Label" parent="MarginContainer/VBoxContainer/UnitHpRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "120/120"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="UnitHpRowRanged" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="UnitHpNameRanged" type="Label" parent="MarginContainer/VBoxContainer/UnitHpRowRanged"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "远程支援干员"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="UnitHpBarRanged" type="ProgressBar" parent="MarginContainer/VBoxContainer/UnitHpRowRanged"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ranged_hp_fill")
+max_value = 55.0
+value = 55.0
+show_percentage = false
+
+[node name="UnitHpValueRanged" type="Label" parent="MarginContainer/VBoxContainer/UnitHpRowRanged"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "55/55"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="ControlsLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "WASD / 方向键　移动"
+horizontal_alignment = 1
+vertical_alignment = 2
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="FailedPanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+theme = ExtResource("3_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="FailedPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.06, 0.72)
+
+[node name="Center" type="CenterContainer" parent="FailedPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelBox" type="PanelContainer" parent="FailedPanel/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sheet")
+
+[node name="VBox" type="VBoxContainer" parent="FailedPanel/Center/PanelBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FailedLabel" type="Label" parent="FailedPanel/Center/PanelBox/VBox"]
+layout_mode = 2
+text = "行动失败"
+label_settings = SubResource("LabelSettings_failed")
+horizontal_alignment = 1
+
+[node name="FailedSubLabel" type="Label" parent="FailedPanel/Center/PanelBox/VBox"]
+layout_mode = 2
+text = "芬已失去战斗能力"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="FailedStats" type="VBoxContainer" parent="FailedPanel/Center/PanelBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="FailedWaveStat" type="Label" parent="FailedPanel/Center/PanelBox/VBox/FailedStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "到达波次：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="FailedKillStat" type="Label" parent="FailedPanel/Center/PanelBox/VBox/FailedStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "击败敌人：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="FailedLevelStat" type="Label" parent="FailedPanel/Center/PanelBox/VBox/FailedStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "最终等级：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="FailedUpgradeStat" type="Label" parent="FailedPanel/Center/PanelBox/VBox/FailedStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "升级次数：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="FailedDeployStat" type="Label" parent="FailedPanel/Center/PanelBox/VBox/FailedStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "部署次数：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="FailedPanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "重新行动"
+
+[node name="FailedMenuButton" type="Button" parent="FailedPanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "返回主菜单"
+
+[node name="CompletePanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+theme = ExtResource("3_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="CompletePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.06, 0.72)
+
+[node name="Center" type="CenterContainer" parent="CompletePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelBox" type="PanelContainer" parent="CompletePanel/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sheet")
+
+[node name="VBox" type="VBoxContainer" parent="CompletePanel/Center/PanelBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CompleteLabel" type="Label" parent="CompletePanel/Center/PanelBox/VBox"]
+layout_mode = 2
+text = "行动完成"
+label_settings = SubResource("LabelSettings_complete")
+horizontal_alignment = 1
+
+[node name="CompleteSubLabel" type="Label" parent="CompletePanel/Center/PanelBox/VBox"]
+layout_mode = 2
+text = "本次外勤记录已完成"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="CompleteStats" type="VBoxContainer" parent="CompletePanel/Center/PanelBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CompleteWaveStat" type="Label" parent="CompletePanel/Center/PanelBox/VBox/CompleteStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "到达波次：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="CompleteKillStat" type="Label" parent="CompletePanel/Center/PanelBox/VBox/CompleteStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "击败敌人：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="CompleteLevelStat" type="Label" parent="CompletePanel/Center/PanelBox/VBox/CompleteStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "最终等级：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="CompleteUpgradeStat" type="Label" parent="CompletePanel/Center/PanelBox/VBox/CompleteStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "升级次数：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="CompleteDeployStat" type="Label" parent="CompletePanel/Center/PanelBox/VBox/CompleteStats"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "部署次数：—"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="CompleteRestartButton" type="Button" parent="CompletePanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "再次行动"
+
+[node name="CompleteMenuButton" type="Button" parent="CompletePanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "返回主菜单"
+
+[node name="PausePanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+theme = ExtResource("3_theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.06, 0.72)
+
+[node name="Center" type="CenterContainer" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelBox" type="PanelContainer" parent="PausePanel/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sheet")
+
+[node name="VBox" type="VBoxContainer" parent="PausePanel/Center/PanelBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseLabel" type="Label" parent="PausePanel/Center/PanelBox/VBox"]
+layout_mode = 2
+text = "暂停行动"
+label_settings = SubResource("LabelSettings_pause")
+horizontal_alignment = 1
+
+[node name="PauseSubLabel" type="Label" parent="PausePanel/Center/PanelBox/VBox"]
+layout_mode = 2
+text = "战斗已冻结　Esc 继续"
+label_settings = SubResource("LabelSettings_hud")
+horizontal_alignment = 1
+
+[node name="PauseResumeButton" type="Button" parent="PausePanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "继续行动"
+
+[node name="PauseRestartButton" type="Button" parent="PausePanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "重新行动"
+
+[node name="PauseMenuButton" type="Button" parent="PausePanel/Center/PanelBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "返回主菜单"
+
+[node name="UpgradePanel" parent="." instance=ExtResource("2_panel")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

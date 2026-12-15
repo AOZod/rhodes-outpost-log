@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2CE] Godot version: 4.7.2-stable (official)
+[P2CE][PASS] 夹具就绪：存活玩家（含 Experience 组件）
+[P2CE][PASS] A2 默认经验数量 = 1
+[P2CE][PASS] A2 setup(5) 注入经验数量 = 5
+[P2CE][PASS] A2 负值被钳制为 0
+[P2CE][PASS] 计数夹具：容器内敌人计数 = 1
+[P2CE][PASS] A3 玩家接触经验物品自动拾取，经验 +1（当前 1）
+[P2CE][PASS] A4 拾取后经验物品已删除（消失动画结束 queue_free）
+[P2CE][PASS] D23a 敌人 die() 同帧立即退出存活计数（1→0，未等死亡动画）
+[P2CE][PASS] D23b 重复 die() 幂等：计数仍为 0
+[P2CE][PASS] A5 双触发拾取只入账一次（+5，预期 6）
+[P2CE][PASS] A5 experience_changed 信号恰好发出 1 次（无重复信号重复添加）
+[P2CE][PASS] D23c 死亡动画结束退出树后计数仍为 0（退出树无双重递减）
+[P2CE][PASS] B7 经验增加：9/10（等级 1，未达阈值不升级）
+[P2CE][PASS] B8/B9 达阈升级并扣除：0/15（2 级，level_changed 恰好 1 次）
+[P2CE][PASS] A6 玩家死亡后经验不增加（保持 0）
+[P2CE][PASS] A6 死亡玩家脚下的经验物品未被拾取、仍存在
+[P2CE][PASS] A6 collect_experience 对死亡玩家返回 false
+[P2CE][PASS] B10 溢出结转（任务书原例）：8/10 +5 → 2 级 3/15
+[P2CE][PASS] B10 经验不为负：current=3
+[P2CE][PASS] B11 单次 40 经验连续升级：1→3 级，余 15/20
+[P2CE][PASS] B12 新等级阈值公式：3 级阈值 20、4 级阈值 25（10+(level-1)*5）
+[P2CE][PASS] B13 静态 OperatorData 未被运行时成长修改（HP/攻/防/速原值）
+[P2CE][PASS] B13 fang.tres 磁盘值未被改写（内存引用一致且 HP=100）
+[P2CE][PASS] 玩家死亡后 add_experience 被拒绝（0 → 0）
+[P2CE][PASS] A7a 边界玩家默认拾取半径 = 12（P2-E6A）
+[P2CE][PASS] A7b 内点（10px < 12）经验球被拾取，经验恰好 +1（当前 1）
+[P2CE][PASS] A7c 内点经验球拾取后已删除（生命周期不受半径调整影响）
+[P2CE][PASS] A7d 外点（26px > 20 组合边界）经验球未入账（经验无变化）
+[P2CE][PASS] A7e 外点经验球未被拾取、仍存在
+[P2CE] 全部通过

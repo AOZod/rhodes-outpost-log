@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+upgrade_id = &"upgrade_swift"
+display_name = "迅捷步伐"
+description = "移动速度 +8。"
+category = 1
+rarity = 0
+max_level = 5
+effect_type = 4
+effect_value = 8.0

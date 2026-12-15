@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+enemy_id = &"fast_originium_slug"
+display_name = "快速型源石虫"
+visual_variant = &"fast"
+max_hp = 18.0
+move_speed = 72.0
+contact_damage = 5.0
+experience_value = 2

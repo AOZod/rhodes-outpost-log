@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+enemy_id = &"elite_originium_slug"
+display_name = "重甲源石虫"
+visual_variant = &"elite"
+max_hp = 120.0
+move_speed = 32.0
+contact_damage = 8.0
+experience_value = 5

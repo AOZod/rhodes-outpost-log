@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+enemy_id = &"ranged_originium_slug"
+display_name = "结晶喷射源石虫"
+visual_variant = &"ranged"
+max_hp = 26.0
+move_speed = 28.0
+contact_damage = 0.0
+experience_value = 3
+ranged_attack_damage = 8.0
+ranged_attack_interval = 2.5
+ranged_attack_range = 180.0
+ranged_projectile_speed = 150.0

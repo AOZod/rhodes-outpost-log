@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2C2U] Godot version: 4.7.2-stable (official)
+[P2C2U][PASS] 升级池就绪：5 项升级资源全部加载（4 类别：通用/战术/芬专属/支援）
+[P2C2U][PASS] 夹具就绪：贴身敌人首触伤害生效（HP 100→95），刷怪器运行中
+[P2C2U][PASS] U1 升级事件触发三选一界面
+[P2C2U][PASS] U1 升级期间战斗暂停（set_action_active=false）
+[P2C2U][PASS] U1 暂停停止刷怪（刷怪器此前处于运行态）
+[P2C2U][PASS] U2 三个候选互不重复：[&"upgrade_spear_mastery", &"upgrade_vitality", &"upgrade_looting"]
+[P2C2U][PASS] U2 候选全部有效：均在池内且未达上限
+[P2C2U][PASS] C1 ChoicesBox 直接子节点全部为 Button（3 张卡片）
+[P2C2U][PASS] C1b 每张卡片 Button.text 非空（强化名称）
+[P2C2U][PASS] C1c 每张卡片含四行内部信息 Label（分类/名称/描述/等级）且内容非空
+[P2C2U][PASS] C2 第一张候选卡片自动获得键盘焦点
+[P2C2U][PASS] C3 方向键向下移动焦点至第二张卡片（ui_down 焦点导航生效）
+[P2C2U][PASS] U3a 暂停期间玩家移动冻结：20 帧右移输入位移 0.00 px
+[P2C2U][PASS] U3b 暂停期间敌人追逐冻结：位移 0.00 px
+[P2C2U][PASS] U3c 暂停期间接触伤害冻结：0.8s 周期点已过，HP 仍 95
+[P2C2U][PASS] U4 升级恰好应用 1 次（重复信号被忽略，U10）
+[P2C2U][PASS] U4 升级等级正确递增：0→1（长枪精通）
+[P2C2U][PASS] U4 选择产生实际效果（range +4），非仅 UI 文本
+[P2C2U][PASS] U4 选择后面板关闭
+[P2C2U][PASS] U5 队列清空后战斗恢复（行动开启、刷怪器重启）
+[P2C2U][PASS] U4 HUD 属性行同步："攻击：20　范围：48　速度：120"
+[P2C2U][PASS] HUD 生命显示随最大生命强化同步："生命：110/115"
+[P2C2U][PASS] U6 前置：一次 +40 经验产生 2 个待处理升级
+[P2C2U][PASS] C2 第一张候选卡片自动获得键盘焦点
+[P2C2U][PASS] C4 ui_accept 恰好应用一次强化（applied 1→2）
+[P2C2U][PASS] C2 第一张候选卡片自动获得键盘焦点
+[P2C2U][PASS] U6 连续升级逐次应用：共 3 次选择（1+2），无丢失
+[P2C2U][PASS] U6 队列清空：面板关闭、待处理归零
+[P2C2U][PASS] U6 等级正确：1→2→4（溢出结转）
+[P2C2U][PASS] U6 HUD 等级同步："等级：4"
+[P2C2U][PASS] U6 全部处理完毕后恢复战斗（会话正常结束 2 次）
+[P2C2U][PASS] U8 候选池全满：不显示空白界面（面板未打开）
+[P2C2U][PASS] U8 池满不暂停战斗（会话未启动，仍 2 次）
+[P2C2U][PASS] U8 无效升级请求被消化（pending=0）
+[P2C2U][PASS] U7 候选池不足时降级显示：1 个候选（不强凑 3 个）
+[P2C2U][PASS] U7 已达上限的强化不再出现（唯一候选为未满级的强健体魄）
+[P2C2U][PASS] U7 无空白/无效按钮（按钮 1 个且文本非空）
+[P2C2U][PASS] U7 降级选择正常应用并恢复战斗（累计 4 次选择）
+[P2C2U][PASS] U9 死亡后面板关闭
+[P2C2U][PASS] U9 会话被取消（cancelled=1，finished 不增加）
+[P2C2U][PASS] U9 行动保持结束状态（死亡流程接管，不恢复战斗）
+[P2C2U][PASS] U9 待处理强化全部取消（pending=0）
+[P2C2U][PASS] U9 行动失败界面正常显示
+[P2C2U][PASS] U9 失败状态后选择信号被忽略：属性不变（4 次应用）
+[P2C2U] 全部通过

@@ -1,0 +1,55 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2E2] Godot version: 4.7.2-stable (official)
+[P2E2][PASS] A3 HP=26
+[P2E2][PASS] A4 移动速度=28
+[P2E2][PASS] A5 数据层接触伤害=0
+[P2E2][PASS] A6 经验价值=3
+[P2E2][PASS] A7 远程攻击力=8
+[P2E2][PASS] A8 攻击间隔=2.5
+[P2E2][PASS] A9 攻击距离=180
+[P2E2][PASS] A10 弹丸速度=150
+[P2E2][PASS] A1/A2/A12 数据加载+场景实例化+攻击子组件挂载+弹丸注入
+[P2E2][PASS] A11 普通/快速/重甲数据未被污染
+[P2E2][PASS] D9a 碰撞配置：敌 layer4/mask21/FLOATING/ContactArea50，弹丸 layer64/mask51 不含层4
+[P2E2][PASS] D1 五波概率资源正确（fast 0/.1/.15/.2/.25，ranged 0/0/.05/.1/.15）
+[P2E2][PASS] D2 校验：概率和>1/越界非法；和=1 边界合法
+[P2E2][PASS] D7 扇形几何：正前命中/身后不命中/超距不命中
+[P2E2][PASS] B1 超射程时正常接近（240 → 181）
+[P2E2][PASS] B2 进入射程后停止主动接近（60 帧 dist=180 保持）
+[P2E2][PASS] B3 动态索敌选择 combat_targets 最近目标（100px fighter）
+[P2E2][PASS] B5 弹丸不自动追踪（目标移位后仍直线前进 25px）
+[P2E2][PASS] B6 弹丸命中玩家一次（掉血 6.67，统一防御公式）
+[P2E2][PASS] B6b 单次结算确认（弹丸消失，无重复伤害）
+[DBG] f=300 stage=8 phase=0 sf=44
+[P2E2][PASS] B7 弹丸命中部署单位一次（掉血 7.27）
+[P2E2][PASS] B7b 命中后弹丸销毁
+[P2E2][PASS] B8 弹丸命中战斗体 8 点且不伤害敌人（普通虫 30 保持）
+[P2E2][PASS] B9 弹丸被墙阻挡销毁（墙后战斗体 HP=100 保持）
+[P2E2][PASS] B10 前置：1.5 秒时弹丸仍在飞行
+[DBG] f=600 stage=14 phase=2 sf=115
+[P2E2][PASS] B10 弹丸超时自动销毁（2.5 秒时已清理）
+[P2E2][PASS] B11 发射者死亡后弹丸继续飞行并命中（无无效引用）
+[P2E2][PASS] A5b 贴身接触 60 帧玩家不掉血（接触伤害链完全关闭）
+[DBG] f=900 stage=20 phase=0 sf=113
+[P2E2][PASS] D8a 前线支援单位攻击远程敌人（26 → 18）
+[P2E2][PASS] D8b 远程支援单位攻击远程敌人（26 → 14）
+[P2E2][PASS] D9b 敌群物理碰撞正常（重叠摆位后分离至 14.6px）
+[P2E2][PASS] D3 固定 RNG 三路抽取（normal=10 fast=8 ranged=6，cap=24）
+[P2E2][PASS] D4 概率 0 不消耗 RNG；概率>0 恰好消耗 1 次（E1 随机流兼容）
+[P2E2][PASS] D5 精英生成不受普通概率影响（入口直调精确生成）
+[P2E2][PASS] D6 max_alive 名额不突破（cap=2，5 次请求 count=2）
+[DBG] f=1200 stage=26 phase=2 sf=83
+[P2E2][PASS] C1 暂停冻结攻击冷却与弹丸（90 帧 0 发射 0 伤害）
+[P2E2][PASS] C4 恢复后继续剩余冷却并发射（37 帧后）
+[P2E2][PASS] C2/C3 暂停冻结弹丸（位置/寿命静止）且不造成伤害
+[P2E2][PASS] C4b 恢复后现有弹丸继续飞行并命中（掉血 6.67）
+[DBG] f=1500 stage=30 phase=0 sf=30
+[P2E2][PASS] C5 波间正常移动（222→180）且正常发射弹丸
+[P2E2][PASS] C6a 终止链进入 STOPPED
+[P2E2][PASS] C6b STOPPED 后 90 帧 0 发射 0 伤害（现有弹丸冻结）
+[P2E2][PASS] C7 死亡同帧从存活计数注销（1 → 0）
+[P2E2][PASS] C8a 死亡只掉落一次经验（orb×1，amount=3）
+[P2E2][PASS] C8b 拾取后获得 3 点经验（xp 0 → 3）
+[P2E2] 测试结束：PASS=45 FAIL=0
+[P2E2] 全部通过

@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+
+[P2C2P] Godot version: 4.7.2-stable (official)
+[P2C2P][PASS] C1 玩家 layer=2 mask=1：只检测墙体，不被敌人身体阻挡
+[P2C2P][PASS] C1 敌人 layer=4 mask=21：墙体 1 + 敌人 4 + 部署单位 16（P2-D5 扩展）
+[P2C2P][PASS] C1 敌人 MotionMode=FLOATING（俯视角碰撞语义正确）
+[P2C2P][PASS] C1 ContactArea 检测玩家 2 + 前线单位 16 + 远程单位 32：敌人相撞不产生接触伤害
+[P2C2P][PASS] C1 经验物品 layer=8 mask=0：拾取检测关系未被本轮改动影响
+[P2C2P][PASS] A 两敌不完全重叠：中心距离 9.5 px ≥ 9.0（半径和 10-容差 1）
+[P2C2P][PASS] A 两敌均到达玩家附近（4.8 / 4.8 px），未被碰撞卡死
+[P2C2P][PASS] A 敌人正常参与物理移动（中途与最终均有位移）
+[P2C2P][PASS] B1 五敌群体：任意两敌中心距离 ≥ 8.0 px（最小 10.25，半径和 10-容差 2）
+[P2C2P][PASS] B1 五敌群体：全员聚集：最远敌距玩家 9.3 ≤ 60 px（追逐有效无卡死）
+[P2C2P][PASS] B1 五敌群体：无异常弹飞：最远位移 9.3 ≤ 180 px（无磁铁式互斥）
+[P2C2P][PASS] B1 五敌群体：群体质心距玩家 0.5 ≤ 40 px（自然拥挤成群）
+[P2C2P][PASS] B2 十敌群体：任意两敌中心距离 ≥ 8.0 px（最小 9.79，半径和 10-容差 2）
+[P2C2P][PASS] B2 十敌群体：全员聚集：最远敌距玩家 16.7 ≤ 80 px（追逐有效无卡死）
+[P2C2P][PASS] B2 十敌群体：无异常弹飞：最远位移 16.7 ≤ 220 px（无磁铁式互斥）
+[P2C2P][PASS] B2 十敌群体：群体质心距玩家 0.9 ≤ 60 px（自然拥挤成群）
+[P2C2P][PASS] C2 玩家穿过敌人身体：位移 60.0 px，越过静止敌（mask=1 不检测敌层）
+[P2C2P][PASS] C2 静止敌人未被玩家推动（位置保持原位）
+[P2C2P][PASS] C4 多敌接触共享无敌窗：两敌同时贴身 125 帧恰 3 次伤害（100→85，无双倍叠加）
+[P2C2P][PASS] C3 敌人相撞/贴身互不伤害：两敌均满血 30（ContactArea 只检测玩家）
+[P2C2P][PASS] D1 敌人不能穿墙：追逐被墙阻挡（x=591.0，墙内沿 592）
+[P2C2P][PASS] D2 间距检查拒绝：候选点距敌 11.9 < 12（MIN_SPAWN_SEPARATION）
+[P2C2P][PASS] D2 间距检查拒绝：候选点距敌 6 px（严重重叠）
+[P2C2P][PASS] D2 间距检查放行：候选点距敌 30 px ≥ 12
+[P2C2P][PASS] D3 重试耗尽安全跳过：全环被拒 → 不生成、存活计数不变（0）
+[P2C2P][PASS] D4 max_alive 上限：第 9 次生成被拒（8/8 成功，计数权威在容器）
+[P2C2P][PASS] D4 生成间距：8 只生成点两两距离 ≥ 12（最小 71.39）
+[P2C2P][PASS] D5 死亡同帧注销：8→7（died 恰好 1 次，尸体不占存活名额）
+[P2C2P][PASS] D6 尸体碰撞层已关闭：死亡动画中不再阻挡活敌人（deferred layer=0）
+[P2C2P][PASS] E1 暂停冻结：30 帧内两敌位置零漂移（AI 停止则碰撞也不再推动）
+[P2C2P][PASS] E2 恢复追逐：敌群继续逼近玩家（最近 4.7 px）
+[P2C2P][PASS] E3 扇形多目标回归：一次突刺命中正前三敌（30→10，碰撞改动不影响判定）
+[P2C2P][PASS] E4 死亡结算正常：died 恰好 1 次
+[P2C2P][PASS] E4 经验拾取正常：orb.try_collect → 经验 +1（拾取链不受碰撞改动影响）
+[P2C2P] 全部通过

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="OperatorData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/operator_data.gd" id="1_op"]
+[ext_resource type="Resource" path="res://resources/skills/fang_skill_1.tres" id="2_skill"]
+
+[resource]
+script = ExtResource("1_op")
+operator_id = "fang"
+display_name = "芬"
+profession_id = &"vanguard"
+branch_id = &"pioneer"
+profession_display_name = "先锋"
+branch_display_name = "尖兵"
+visual_id = &"fang"
+max_hp = 100.0
+move_speed = 120.0
+defense = 20.0
+attack_damage = 20.0
+attack_interval = 1.2
+attack_range = 44.0
+pickup_range = 12.0
+attack_mode = &"sector_thrust"
+sector_angle_degrees = 60.0
+skill_data = ExtResource("2_skill")

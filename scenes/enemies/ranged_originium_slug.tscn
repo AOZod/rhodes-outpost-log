@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/originium_slug.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/enemies/ranged_attack_controller.gd" id="2_ranged"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/originium_projectile.tscn" id="3_projectile"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ranged_body"]
+radius = 5.0
+
+[node name="RangedOriginiumSlug" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 21
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Visual" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ranged_body")
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 50
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("CircleShape2D_ranged_body")
+
+[node name="RangedAttackController" type="Node" parent="."]
+script = ExtResource("2_ranged")
+projectile_scene = ExtResource("3_projectile")

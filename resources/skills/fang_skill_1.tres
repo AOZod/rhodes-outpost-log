@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/skills/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"fang_command_alpha"
+display_name = "冲锋号令·α型"
+description = "自动触发：技力充满后发出冲锋号令，转化为部署费用（DP）。"
+activation_type = &"auto_trigger"
+charge_type = &"auto_recover"
+initial_sp = 0.0
+sp_cost = 30.0
+sp_recovery_per_second = 1.0
+dp_reward = 6

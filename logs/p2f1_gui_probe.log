@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[P2F1GUI] headless=false
+[P2F1GUI] 截图 probe_p2f1_menu.png f=20
+[P2F1GUI] 已按开始行动
+[P2F1GUI] 截图 probe_p2f1_game.png f=51
+[P2F1GUI] 已造伤触发失败
+[P2F1GUI] 截图 probe_p2f1_failed.png f=81
+[P2F1GUI] 已按重新行动
+[P2F1GUI] 截图 probe_p2f1_restart.png f=111
+[P2F1GUI] 重开成功，进入完整五波（合成保活）
+[P2F1GUI] 截图 probe_p2f1_complete.png f=20062
+[P2F1GUI] 已按返回主菜单（通关界面）
+[P2F1GUI] 截图 probe_p2f1_back_menu.png f=20082
+[P2F1GUI] 已回到主菜单，GUI 流程闭环完成

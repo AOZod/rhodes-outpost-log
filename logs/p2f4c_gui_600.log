@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[P2F4CGUI] headless=false
+[P2F4CGUI] 窗口客户区：(800, 600)
+[P2F4CGUI] VBox 直接子节点：总数=18 可见=16（红线 ≥8）
+[P2F4CGUI][PASS] 初始[800x600] %WaveBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 初始[800x600] %HealthBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 初始[800x600] %SkillBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 初始[800x600] %ExperienceBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 初始[800x600] 主信息列 16 个可见分区两两不重叠（≥8）
+[P2F4CGUI][PASS] Bounds[800x600] 可见控件均在逻辑视口内（无裁切）
+[P2F4CGUI][PASS] Bottom[800x600] 操作提示保持底部（end.y=354）
+[P2F4CGUI][PASS] E5[800x600] 精英提示与生命条矩形不相交
+[P2F4CGUI] 截图 01_normal_battle_800x600.png f=240
+[P2F4CGUI][PASS] 波次中[800x600] %WaveBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 波次中[800x600] %HealthBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 波次中[800x600] %SkillBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 波次中[800x600] %ExperienceBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI] 截图 02_wave_active_800x600.png f=250
+[P2F4CGUI] 截图 03_hp_lowered_800x600.png f=265
+[P2F4CGUI] 截图 04_sp_growth_800x600.png f=280
+[P2F4CGUI] 前线单位已部署
+[P2F4CGUI] 远程单位已部署
+[P2F4CGUI][PASS] E10b[800x600] 部署按钮与远程 HP 行矩形不相交
+[P2F4CGUI][PASS] Bounds[800x600] 可见控件均在逻辑视口内（无裁切）
+[P2F4CGUI][PASS] Bottom[800x600] 操作提示保持底部（end.y=354）
+[P2F4CGUI] 截图 05_both_deployed_800x600.png f=337
+[P2F4CGUI] 截图 06_pause_800x600.png f=362
+[P2F4CGUI] VBox 直接子节点：总数=18 可见=16（红线 ≥8）
+[P2F4CGUI][PASS] 重开后[800x600] %WaveBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 重开后[800x600] %HealthBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 重开后[800x600] %SkillBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 重开后[800x600] %ExperienceBar 宽度 200 ≤220（不横穿）
+[P2F4CGUI][PASS] 重开后[800x600] 主信息列 16 个可见分区两两不重叠（≥8）
+[P2F4CGUI][PASS] Bounds[800x600] 可见控件均在逻辑视口内（无裁切）
+[P2F4CGUI][PASS] Bottom[800x600] 操作提示保持底部（end.y=354）
+[P2F4CGUI] 截图 07_after_restart_800x600.png f=502
+[P2F4CGUI] RESULT pass=22 fail=0
+[P2F4CGUI] P2-F4-C GUI 验证完成

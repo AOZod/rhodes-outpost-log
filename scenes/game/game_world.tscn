@@ -1,0 +1,98 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/game_world.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_spawner.gd" id="2_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/originium_slug.tscn" id="3_slug"]
+[ext_resource type="Resource" path="res://data/enemies/originium_slug.tres" id="4_slugdata"]
+[ext_resource type="Script" path="res://scripts/game/enemy_container.gd" id="5_container"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/experience_orb.tscn" id="6_orb"]
+[ext_resource type="Script" path="res://scripts/waves/wave_manager.gd" id="7_wavemgr"]
+[ext_resource type="Resource" path="res://resources/waves/wave_01.tres" id="8_w1"]
+[ext_resource type="Resource" path="res://resources/waves/wave_02.tres" id="9_w2"]
+[ext_resource type="Resource" path="res://resources/waves/wave_03.tres" id="10_w3"]
+[ext_resource type="Resource" path="res://resources/waves/wave_04.tres" id="11_w4"]
+[ext_resource type="Resource" path="res://resources/waves/wave_05.tres" id="12_w5"]
+[ext_resource type="PackedScene" path="res://scenes/deployment/support_operator.tscn" id="14_support"]
+[ext_resource type="Resource" path="res://resources/deployment/support_operator_prototype.tres" id="15_supportdata"]
+[ext_resource type="Script" path="res://scripts/deployment/deployment_controller.gd" id="16_deploy"]
+[ext_resource type="Resource" path="res://resources/deployment/support_operator_ranged.tres" id="17_rangeddata"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/fast_originium_slug.tscn" id="18_fastslug"]
+[ext_resource type="Resource" path="res://data/enemies/fast_originium_slug.tres" id="19_fastdata"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ranged_originium_slug.tscn" id="20_rangedslug"]
+[ext_resource type="Resource" path="res://data/enemies/ranged_originium_slug.tres" id="21_rangeddata"]
+[ext_resource type="Script" path="res://scripts/game/damage_number_display.gd" id="22_dmgdisp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(1312, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 752)
+
+[node name="GameWorld" type="Node2D"]
+script = ExtResource("1_script")
+experience_orb_scene = ExtResource("6_orb")
+deployable_unit_scene = ExtResource("14_support")
+deployable_unit_data = ExtResource("15_supportdata")
+deployable_unit_data_ranged = ExtResource("17_rangeddata")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="Boundaries" type="Node2D" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(640, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/WallTop"]
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WallBottom" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(640, 712)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/WallBottom"]
+shape = SubResource("RectangleShape2D_h")
+
+[node name="WallLeft" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(8, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/WallLeft"]
+shape = SubResource("RectangleShape2D_v")
+
+[node name="WallRight" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(1272, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/WallRight"]
+shape = SubResource("RectangleShape2D_v")
+
+[node name="ExperienceContainer" type="Node2D" parent="."]
+
+[node name="Operators" type="Node2D" parent="."]
+
+[node name="EnemyContainer" type="Node2D" parent="."]
+script = ExtResource("5_container")
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("2_spawner")
+enemy_scene = ExtResource("3_slug")
+enemy_data = ExtResource("4_slugdata")
+fast_enemy_scene = ExtResource("18_fastslug")
+fast_enemy_data = ExtResource("19_fastdata")
+ranged_enemy_scene = ExtResource("20_rangedslug")
+ranged_enemy_data = ExtResource("21_rangeddata")
+
+[node name="ProjectileContainer" type="Node2D" parent="." groups=["projectile_container"]]
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("7_wavemgr")
+waves = [ExtResource("8_w1"), ExtResource("9_w2"), ExtResource("10_w3"), ExtResource("11_w4"), ExtResource("12_w5")]
+
+[node name="DeployedUnitContainer" type="Node2D" parent="."]
+
+[node name="DamageNumberDisplay" type="Node2D" parent="."]
+script = ExtResource("22_dmgdisp")
+
+[node name="DeploymentController" type="Node2D" parent="."]
+script = ExtResource("16_deploy")

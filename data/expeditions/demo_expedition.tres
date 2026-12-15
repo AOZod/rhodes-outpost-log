@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ExpeditionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/expedition_data.gd" id="1_exp"]
+
+[resource]
+script = ExtResource("1_exp")
+expedition_id = "demo_wilderness_patrol"
+display_name = "荒野废墟侦察行动"
+region = "泰拉荒野 · 废弃哨站"
+description = "罗德岛干员对荒野废弃哨站执行例行动态侦察，确认周边感染生物活动迹象。本次行动仅用于验证外勤记录系统的移动与数据链路。"
+duration_limit_seconds = 300
+map_id = "demo_industrial_wilderness"

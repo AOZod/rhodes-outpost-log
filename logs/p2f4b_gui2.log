@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 7800 XT
+
+[P2F4BGUI] headless=false
+[P2F4BGUI] 已按开始行动
+SCRIPT ERROR: Invalid access to property or key 'experience' on a base object of type 'Node (ExperienceManager)'.
+   at: _tick (res://tests/diag_p2f4b_upgrade_cards.gd:77)
+   GDScript backtrace (most recent call first):
+       [0] _tick (res://tests/diag_p2f4b_upgrade_cards.gd:77)
+[P2F4BGUI] GUI 确认：首卡自动获得焦点
+[P2F4BGUI] 截图 01_default.png（640x360）
+[P2F4BGUI] 已截默认态，鼠标移至卡 0（hover）
+[P2F4BGUI] 截图 02_hover.png（640x360）
+[P2F4BGUI] 已截 hover 态，KEY_DOWN 移焦点至卡 1
+[P2F4BGUI] GUI 确认：KEY_DOWN 后焦点在卡 1
+[P2F4BGUI] 截图 03_focus_nav.png（640x360）
+[P2F4BGUI] 已截焦点态，ENTER 选择焦点卡
+[P2F4BGUI] GUI 确认：ui_accept 恰应用 1 次，选中=upgrade_swift（预期卡 1 候选）
+[P2F4BGUI] GUI 确认：多级重开后焦点恢复至新首卡
+[P2F4BGUI] 截图 04_multilevel_refocus.png（640x360）
+[P2F4BGUI] 已截多级焦点恢复，点击卡 0 内部描述区 (320.0, 121.6)
+[P2F4BGUI] FAILED: 内部区域点击未触发选择（applied=1）

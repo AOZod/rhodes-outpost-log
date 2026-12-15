@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# 运行日志（探针/回归产物，不入库）
+/logs/
+*.log

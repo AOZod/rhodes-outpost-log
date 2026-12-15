@@ -1,6 +1,0 @@
-Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
-
-SCRIPT ERROR: Parse Error: Cannot infer the type of "box" variable because the value is "null".
-   at: GDScript::reload (res://tests/smoke_test_p2c2_upgrade.gd:325)
-ERROR: Failed to load script "res://tests/smoke_test_p2c2_upgrade.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
